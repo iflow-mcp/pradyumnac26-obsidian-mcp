@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -5,7 +6,7 @@ import fs from "fs/promises";
 import path from "path";
 
 // CONFIGURE: Define your Obsidian vault path
-const VAULT_PATH = "/Users/pradyumnachippigiri/Documents/Obsidian Vault";
+const VAULT_PATH = process.env.OBSIDIAN_VAULT_PATH || '/tmp/obsidian-vault';
 
 
 // Create MCP server
